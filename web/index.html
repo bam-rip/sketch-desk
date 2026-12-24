@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sketch desk</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head><body>
+<div id="menubar" role="menubar"></div>
+<div id="toolbar" role="toolbar" aria-label="Main tools"></div>
+<div id="work">
+  <div id="strip" role="toolbar" aria-label="Drawing tools"></div>
+  <div class="dock" id="left">
+    <section id="P-color"><h2>Color</h2><div class="in"><canvas id="wheel" width="340" height="340"></canvas>
+      <div class="cr"><div id="fgbg"><button id="bg" title="Second color"></button><button id="fg" title="Drawing color"></button><button id="swp" title="Swap colors (X)"></button></div><label>#<input id="hex" maxlength="6" spellcheck="false" aria-label="Color code"></label><span id="rgb"></span></div><div id="pal"></div></div></section>
+    <section id="P-preview"><h2>Brush Preview</h2><div class="in"><canvas id="prev" width="400" height="110"></canvas></div></section>
+    <section id="P-brushes" class="grow"><h2>Brush</h2><div class="in list" id="blist" role="listbox" aria-label="Brushes"></div></section>
+    <section id="P-control"><h2>Brush Control</h2><div class="in ctl"><label for="size">Size</label><input type="range" id="size" min="0" max="1" step="0.002"><input id="sizen" type="number" min="1" max="500" aria-label="Size in pixels"><label for="opac">Opacity</label><input type="range" id="opac" min="1" max="100"><input id="opacn" type="number" min="1" max="100" aria-label="Opacity percent"></div></section>
+  </div>
+  <main id="mid"><div id="desk"><canvas id="view"></canvas><p id="msg" role="status"></p></div><div class="sb v" id="sv"><i></i></div><div class="sb h" id="sh"><i></i></div><div class="corner"></div></main>
+  <div class="dock" id="right">
+    <section id="P-nav"><h2>Navigator</h2><div class="in"><canvas id="nav" width="372" height="260"></canvas><div class="row"><button class="ib" data-c="zout"></button><input type="range" id="zs" min="0" max="1" step="0.002" aria-label="Zoom"><button class="ib" data-c="zin"></button><button class="ib" data-c="fit"></button></div></div></section>
+    <section id="P-layers" class="grow"><h2>Layer</h2><div class="in col"><div class="ctl"><label for="lop">Opacity</label><input type="range" id="lop" min="0" max="100"><output id="lopn"></output><label for="lbl">Blending</label><select id="lbl"><option value="source-over">Normal</option><option value="multiply">Multiply</option><option value="screen">Screen</option><option value="overlay">Overlay</option><option value="lighter">Add</option></select></div>
+      <div class="list" id="lays" role="listbox" aria-label="Layers"></div><div class="row" id="lbar"></div></div></section>
+    <section id="P-sizes"><h2>Brush Size</h2><div class="in" id="sgrid"></div></section>
+  </div>
+</div>
+<div id="status"><span id="s1"></span><span id="s2"></span><span id="s3"></span><span id="s4"></span></div>
+<dialog id="dlg"><form method="dialog"><h2 id="dt"></h2><div id="db"></div><div class="btns"><button id="ok" value="ok">OK</button><button value="" type="button" id="no">Cancel</button></div></form></dialog>
+<script src="engine.js"></script><script src="icons.js"></script><script src="app.js"></script><script src="desktop.js"></script>
+</body></html>
