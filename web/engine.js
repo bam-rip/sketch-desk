@@ -68,12 +68,12 @@ function change(box,fn,op){
   let img=crop(l,b);fn(l.x);
   const swap=()=>{const now=crop(l,b);l.x.clearRect(b[0],b[1],b[2],b[3]);l.x.drawImage(img,b[0],b[1]);img=now};
   if(op)op.l=l.name;
-  push({undo:swap,redo:swap,op,cost:b[2]*b[3]});
+  push({undo:swap,redo:swap,op,box:b,cost:b[2]*b[3]});
 }
-function push(e){D.past.push(e);D.next=[];if(e.op)D.ops.push(e.op);let c=0;for(let i=D.past.length-1;i>=0;i--){c+=D.past[i].cost||0;if(c>8e7||D.past.length-i>150){D.past.splice(0,i+1);break}}touch()}
-function touch(){D.dirty=true;D.onchange()}
-function undo(){const e=D.past.pop();if(!e)return;e.undo();if(e.op){const i=D.ops.lastIndexOf(e.op);if(i>=0)D.ops.splice(i,1)}D.next.push(e);touch()}
-function redo(){const e=D.next.pop();if(!e)return;e.redo();if(e.op)D.ops.push(e.op);D.past.push(e);touch()}
+function push(e){D.past.push(e);D.next=[];if(e.op)D.ops.push(e.op);let c=0;for(let i=D.past.length-1;i>=0;i--){c+=D.past[i].cost||0;if(c>8e7||D.past.length-i>150){D.past.splice(0,i+1);break}}touch(e)}
+function touch(e,undone){D.dirty=true;REC.note(e,undone);D.onchange()}
+function undo(){const e=D.past.pop();if(!e)return;e.undo();if(e.op){const i=D.ops.lastIndexOf(e.op);if(i>=0)D.ops.splice(i,1)}D.next.push(e);touch(e,true)}
+function redo(){const e=D.next.pop();if(!e)return;e.redo();if(e.op)D.ops.push(e.op);D.past.push(e);touch(e)}
 function commit(s){s.end();const r=v=>Math.round(v*10)/10;change(s.box,x=>s.paint(x),{...s.o,p:s.pts.flatMap(p=>[r(p[0]),r(p[1]),Math.round(p[2]*100)/100])});D.live=null}
 function setLayers(ls,cur){const a=D.layers,b=D.cur;const f=(l,c)=>()=>{D.layers=l;D.cur=clamp(c,0,l.length-1)};f(ls,cur)();push({undo:f(a,b),redo:f(ls,cur),cost:0})}
 

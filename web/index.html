@@ -21,5 +21,7 @@
 </div>
 <div id="status"><span id="s1"></span><span id="s2"></span><span id="s3"></span><span id="s4"></span></div>
 <dialog id="dlg"><form method="dialog"><h2 id="dt"></h2><div id="db"></div><div class="btns"><button id="ok" value="ok">OK</button><button value="" type="button" id="no">Cancel</button></div></form></dialog>
-<script src="engine.js"></script><script src="icons.js"></script><script src="app.js"></script><script src="desktop.js"></script>
+<dialog id="tl"><h2>Time-lapse</h2><div class="stage"><canvas id="tlc" width="720" height="720"></canvas></div><progress id="tlbar" max="1" value="0" aria-label="Progress"></progress>
+<div class="btns"><span id="tlnote" role="status"></span><label for="tllen">Longest</label><select id="tllen"><option value="13">15 seconds</option><option value="28" selected>30 seconds</option><option value="58">1 minute</option></select><button type="button" id="tlgo">Play</button><button type="button" id="tlsave">Save Video…</button><button type="button" id="tlx">Close</button></div></dialog>
+<script src="engine.js"></script><script src="timelapse.js"></script><script src="icons.js"></script><script src="app.js"></script><script src="desktop.js"></script>
 </body></html>

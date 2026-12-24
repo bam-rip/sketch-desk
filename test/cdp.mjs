@@ -1,5 +1,5 @@
 import fs from 'fs';
-let t;for(let i=0;i<40;i++){try{t=(await (await fetch('http://127.0.0.1:9333/json')).json()).find(x=>x.type==='page');if(t?.url.includes('index'))break}catch{}await new Promise(r=>setTimeout(r,250))}
+let t;for(let i=0;i<40;i++){try{t=(await (await fetch('http://127.0.0.1:9333/json')).json()).find(x=>x.type==='page'&&x.url.includes('index'));if(t)break}catch{}await new Promise(r=>setTimeout(r,250))}
 const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let n=0;const w={};ws.onmessage=e=>{const m=JSON.parse(e.data);w[m.id]?.(m.result||m.error)};
 const c=(method,params={})=>new Promise(r=>{w[++n]=r;ws.send(JSON.stringify({id:n,method,params}))});
 const [,,cmd,arg]=process.argv;

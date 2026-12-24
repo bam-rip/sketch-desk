@@ -93,6 +93,7 @@ sealed class MainWindow : Form
         c.WebResourceRequested += Serve;
         c.NavigationStarting += (_, e) => { if (!e.Uri.StartsWith(Origin)) e.Cancel = true; };
         c.NewWindowRequested += (_, e) => e.Handled = true;
+        c.PermissionRequested += (_, e) => { e.State = CoreWebView2PermissionState.Deny; e.Handled = true; }; // nothing here needs one, so no prompts
         c.DocumentTitleChanged += (_, _) => Text = c.DocumentTitle;
         c.WebMessageReceived += OnMessage;
         c.Navigate(Origin + "index.html");
@@ -146,22 +147,22 @@ sealed class MainWindow : Form
             case "target": // where to save; a dialog only when needed
                 if (m.GetProperty("ask").GetBoolean() || path == null)
                 {
-                    bool pic = m.GetProperty("picture").GetBoolean(); string p = "";
+                    bool pic = m.GetProperty("picture").GetBoolean(), vid = m.TryGetProperty("video", out var v) && v.GetBoolean(); var want = vid ? "mp4" : pic ? "png" : "sketch"; string p = "";
 #if QUIET   // test build only: no windows are shown
-                    p = Environment.GetEnvironmentVariable("SKETCH_TEST") + (pic ? "\\My drawing.png" : "\\My drawing.sketch");
+                    p = Environment.GetEnvironmentVariable("SKETCH_TEST") + "\\My drawing." + want;
 #endif
                     if (p == "")
                     {
                     using var d = new SaveFileDialog
                     {
-                        Title = pic ? "Save as Picture" : "Save Drawing", Filter = pic ? "PNG picture (*.png)|*.png" : "Sketch desk drawing (*.sketch)|*.sketch", DefaultExt = pic ? "png" : "sketch",
+                        Title = vid ? "Save Time-lapse Video" : pic ? "Save as Picture" : "Save Drawing", Filter = vid ? "MP4 video (*.mp4)|*.mp4" : pic ? "PNG picture (*.png)|*.png" : "Sketch desk drawing (*.sketch)|*.sketch", DefaultExt = want,
                         FileName = path != null ? Path.GetFileNameWithoutExtension(path) : "My drawing", InitialDirectory = path != null ? Path.GetDirectoryName(path) : Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), AddExtension = true, OverwritePrompt = true, ValidateNames = true
                     };
                     if (d.ShowDialog(this) != DialogResult.OK) return null;
                     p = d.FileName;
                     }
                     // Whatever ending was typed, the file always gets the one that matches what is inside it.
-                    var want = pic ? "png" : "sketch"; if (Kind(p) != want)
+                    if (Kind(p) != want)
                     {
                         p += "." + want;
                         if (File.Exists(p) && MessageBox.Show(this, Path.GetFileName(p) + " already exists.\nDo you want to replace it?", "Sketch desk", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return null;

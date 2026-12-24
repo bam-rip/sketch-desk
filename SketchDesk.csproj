@@ -2,7 +2,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType><TargetFramework>net8.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><AssemblyName>Sketch desk</AssemblyName><RootNamespace>SketchDesk</RootNamespace>
-    <Product>Sketch desk</Product><AssemblyTitle>Sketch desk</AssemblyTitle><Version>1.1.0</Version><ApplicationIcon>icon.ico</ApplicationIcon>
+    <Product>Sketch desk</Product><AssemblyTitle>Sketch desk</AssemblyTitle><Version>1.2.0</Version><ApplicationIcon>icon.ico</ApplicationIcon>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode><RuntimeIdentifier>win-x64</RuntimeIdentifier><SelfContained>true</SelfContained><EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <PublishSingleFile>true</PublishSingleFile><IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract><DebugType>none</DebugType><DefineConstants Condition="'$(Quiet)'=='1'">$(DefineConstants);QUIET</DefineConstants><AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions><SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
